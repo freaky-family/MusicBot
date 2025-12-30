@@ -1,4 +1,4 @@
-FROM python:3.12-alpine
+FROM ghcr.io/astral-sh/uv:python3.14-alpine
 
 # Add project source
 WORKDIR /musicbot
@@ -21,8 +21,7 @@ RUN apk update && apk add --no-cache \
   gcc \
   git
 
-# Install pip dependencies
-RUN pip3 install --no-cache-dir -r requirements.txt
+RUN uv sync --locked
 
 # Clean up build dependencies
 RUN apk del .build-deps
